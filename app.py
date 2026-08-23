@@ -1,10 +1,18 @@
 from flask import Flask, jsonify, request
+from flask_cors import CORS
 from models import db, Project, User
+import os
 
 app = Flask(__name__)
+CORS(app)
 
 # SQLite database configuration
-app.config["SQLALCHEMY_DATABASE_URI"] = "sqlite:///database.db"
+database_url = os.environ.get(
+    "DATABASE_URL",
+    "sqlite:///database.db"
+)
+
+app.config["SQLALCHEMY_DATABASE_URI"] = database_url
 app.config["SQLALCHEMY_TRACK_MODIFICATIONS"] = False
 
 # Initialize database
